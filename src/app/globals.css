@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
+/* ── Paleta de marca (idéntica a la landing original) ───────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0d1b26;
+  --navy-2: #00335f;
+  --navy-3: #004480;
+  --cream: #f4efe6;
+  --yellow: #fec701;
+  --yellow-2: #ffd21f;
+  --gold: #b38a00;
+  --ink: #101828;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-3: var(--navy-3);
+  --color-cream: var(--cream);
+  --color-yellow: var(--yellow);
+  --color-yellow-2: var(--yellow-2);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* ── Display type ──────────────────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Subrayado "a mano" en amarillo */
+.mark {
+  background-image: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 90%, transparent 90%);
+  background-size: 100% 100%;
+  padding: 0 0.08em;
+  color: inherit;
+}
+
+/* ── Textura de fondo: ruido sutil + malla ─────────────────────── */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Radar ─────────────────────────────────────────────────────── */
+.radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    rgba(254, 199, 1, 0) 0deg,
+    rgba(254, 199, 1, 0) 270deg,
+    rgba(254, 199, 1, 0.55) 360deg
+  );
+  animation: sweep 4s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.blip {
+  animation: blip 4s ease-out infinite;
+  transform-origin: center;
+}
+.blip.b2 { animation-delay: 1.35s; }
+.blip.b3 { animation-delay: 2.7s; }
+
+@keyframes blip {
+  0%   { opacity: 1; transform: scale(1); }
+  18%  { opacity: 1; transform: scale(1); }
+  70%  { opacity: 0.25; transform: scale(1); }
+  100% { opacity: 0.25; transform: scale(1); }
+}
+
+.blip-ring {
+  animation: ring 4s ease-out infinite;
+  transform-origin: center;
+}
+.blip-ring.b2 { animation-delay: 1.35s; }
+.blip-ring.b3 { animation-delay: 2.7s; }
+
+@keyframes ring {
+  0%   { opacity: 0.8; transform: scale(0.4); }
+  35%  { opacity: 0; transform: scale(2.2); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+/* ── Ticker de sectores ────────────────────────────────────────── */
+.ticker {
+  animation: ticker 38s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Scroll reveal ─────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Botón principal ───────────────────────────────────────────── */
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 0 rgba(254, 199, 1, 0.5);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.25s ease,
+    background 0.18s ease;
+}
+.btn-yellow:hover {
+  background: var(--yellow-2);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px -10px rgba(254, 199, 1, 0.55);
+}
+.btn-yellow:active {
+  transform: translateY(0);
+}
+
+/* ── Inputs ────────────────────────────────────────────────────── */
+.field {
+  background: rgba(244, 239, 230, 0.06);
+  border: 1px solid rgba(244, 239, 230, 0.18);
+  color: var(--cream);
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+.field::placeholder {
+  color: rgba(244, 239, 230, 0.45);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--yellow);
+  background: rgba(244, 239, 230, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep,
+  .blip,
+  .blip-ring,
+  .ticker {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
